@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#120b09" />
+  <title>I love you</title>
+  <meta name="description" content="I love you, in every language I could find — until it became you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lv-page lv-gift">
+    <main class="lv-main">
+      <div class="lv-stage" id="stage" tabindex="0" role="img" aria-label="Her photo, made of thousands of glowing I love you phrases in 60 languages.">
+        <p class="sr-only">Her photo, made of the words I love you in many languages.</p>
+        <p class="lv-failed" id="failed" hidden>This browser can't draw it. Please open this page in Chrome or Safari.</p>
+        <p class="lv-line" id="line1" style="opacity:0">I love you, in every language I could find</p>
+        <p class="lv-line" id="line2" style="opacity:0">until it became you</p>
+        <p class="lv-tag" id="tag" style="opacity:0" aria-hidden="true"></p>
+        <p class="lv-hint" id="hint" data-on="false" aria-hidden="true">Touch and hold the photo</p>
+
+        <footer class="lv-foot" id="foot">
+          <div class="lv-foot-inner" data-on="false" id="footControls">
+            <div class="lv-seg" role="group" aria-label="Colours">
+              <button type="button" id="btnWarm" aria-pressed="true" class="lv-seg-btn is-active">Warm ivory</button>
+              <button type="button" id="btnColour" aria-pressed="false" class="lv-seg-btn">Full colour</button>
+            </div>
+            <div class="lv-actions">
+              <button type="button" id="btnReplay" class="lv-link">Play again</button>
+              <button type="button" id="btnCustomize" class="lv-link">Edit</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit / Customize Modal -->
+  <div class="lv-over" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle" hidden>
+    <div class="lv-card lv-edit-card">
+      <h2 id="editTitle" class="lv-modal-title">Customize</h2>
+      <div class="lv-field">
+        <label for="endingInput" class="lv-label">Words at the end</label>
+        <input id="endingInput" type="text" maxlength="40" value="until it became you" placeholder="until it became you" autocomplete="off" class="lv-input" />
+      </div>
+      <div class="lv-seg lv-seg-wide" role="group" aria-label="Colours">
+        <button type="button" id="modalBtnWarm" aria-pressed="true" class="lv-seg-btn is-active">Warm ivory</button>
+        <button type="button" id="modalBtnColour" aria-pressed="false" class="lv-seg-btn">Full colour</button>
+      </div>
+      <label class="lv-btn lv-btn-file">
+        Choose another photo
+        <input type="file" id="fileInput" accept="image/*" class="sr-only" />
+      </label>
+      <p class="lv-error" id="editError" role="alert" hidden></p>
+      <div class="lv-modal-actions">
+        <button type="button" id="btnEditDone" class="lv-btn lv-btn-soft">Done</button>
+        <button type="button" id="btnEditReplay" class="lv-link">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame / Crop Photo Modal -->
+  <div class="lv-over" id="cropModal" role="dialog" aria-modal="true" aria-label="Frame the photo" hidden>
+    <div class="lv-card">
+      <p class="lv-modal-title">Fill the frame with their face</p>
+      <p class="lv-modal-sub">Zoom in, then drag the photo.</p>
+      <div class="lv-crop" id="cropBox">
+        <img id="cropImg" alt="Your photo" draggable="false" />
+      </div>
+      <label class="lv-zoom-row">
+        <span>Zoom</span>
+        <input type="range" id="cropZoom" min="1" max="5" step="0.05" value="1" class="lv-range" />
+      </label>
+      <button type="button" id="btnCropUse" class="lv-btn lv-full">Use this photo</button>
+      <button type="button" id="btnCropCancel" class="lv-link lv-mt">Cancel</button>
+    </div>
+  </div>
+
+  <script src="photo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
